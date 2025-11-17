@@ -1,0 +1,81 @@
+# Addon manifest for Strong Python Microservice
+name: strong_python
+display_name: "Strong Python Microservice"
+description: "Python микросервис для выполнения сложных Python скриптов и вычислений из N8N"
+version: "1.0.0"
+author: "Yaroslav Dobrynin"
+category: "compute"
+
+# Зависимости от базовых сервисов
+dependencies:
+  - postgres
+  - redis
+
+# Что предоставляет addon
+provides:
+  services:
+    - python-microservice
+  ports:
+    - "8001:8000"
+  volumes:
+    - python_data
+  networks:
+    - n8n-network
+
+# Интеграция с base docker-compose
+integration:
+  mode: merge  # Добавляем сервисы в основной docker-compose.yml
+  
+  merge:
+    services:
+      - python-microservice
+    volumes:
+      - python_data
+    networks:
+      - n8n-network
+
+# Конфигурация
+configuration:
+  env_vars:
+    - name: PYTHON_SERVICE_HOST
+      description: "Hostname для Python сервиса"
+      default: "python-microservice"
+      required: true
+    
+    - name: PYTHON_SERVICE_PORT
+      description: "Порт Python сервиса"
+      default: "8000"
+      required: true
+    
+    - name: PYTHON_SERVICE_URL
+      description: "URL для доступа к Python сервису из N8N"
+      default: "http://python-microservice:8000"
+      required: true
+
+# Traefik интеграция (опционально)
+traefik:
+  enabled: false  # Внутренний сервис, не требует публичного доступа
+  subdomain: python
+  port: 8000
+
+# Hooks для установки
+hooks:
+  pre_install:
+    - echo "Подготовка Python микросервиса..."
+  
+  post_install:
+    - echo "Python микросервис установлен. Доступен по адресу http://python-microservice:8000"
+
+# Совместимость
+compatibility:
+  n8n_version: ">=1.0.0"
+  docker_compose_version: ">=3.8"
+
+# Документация
+documentation:
+  readme: README.md
+  examples:
+    - "Использование: вызывайте HTTP запросы к http://python-microservice:8000/execute с JSON payload"
+  external_links:
+    - https://github.com/yourusername/strong-python-n8n
+

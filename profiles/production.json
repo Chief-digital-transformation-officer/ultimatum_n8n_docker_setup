@@ -1,0 +1,19 @@
+{
+  "name": "Production установка",
+  "description": "Готовая production конфигурация с HA, пулингом подключений, бекапами и мониторингом",
+  "config": {
+    "n8n_version": "latest",
+    "workers_count": 3,
+    "multimain_enabled": true,
+    "main_count": 2,
+    "execution_mode": "queue",
+    "timezone": "Europe/Moscow"
+  },
+  "addons": [
+    "pgadmin",
+    "pgbouncer",
+    "automated_backup",
+    "beszel"
+  ]
+}
+

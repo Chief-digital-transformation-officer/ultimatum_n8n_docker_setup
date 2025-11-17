@@ -1,0 +1,61 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+build/
+develop-eggs/
+dist/
+downloads/
+eggs/
+.eggs/
+lib/
+lib64/
+parts/
+sdist/
+var/
+wheels/
+*.egg-info/
+.installed.cfg
+*.egg
+venv/
+ENV/
+env/
+
+# Ultimatum N8N
+.ultimatum/
+*.log
+
+# Docker data (не коммитим данные)
+n8n/db_storage/
+n8n/n8n_storage/
+n8n/redis_storage/
+n8n/traefik_data/
+
+# Environment files
+.env
+*.env.local
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Backups
+backups/
+*.sql
+*.sql.gz
+*.tar.gz
+
+# Temporary files
+*.tmp
+*.bak
+tmp/
+

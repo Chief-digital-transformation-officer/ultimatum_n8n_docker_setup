@@ -1,0 +1,33 @@
+services:
+  backup:
+    image: postgres:17-alpine
+    container_name: n8n_backup
+    restart: unless-stopped
+    environment:
+      POSTGRES_HOST: postgres
+      POSTGRES_USER: ${POSTGRES_USER:-root}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
+      POSTGRES_DB: ${POSTGRES_DB:-n8n}
+      BACKUP_SCHEDULE: ${BACKUP_SCHEDULE:-0 2 * * *}
+      BACKUP_RETENTION_DAYS: ${BACKUP_RETENTION_DAYS:-7}
+    volumes:
+      - backup_data:/backups
+      - ./backup.sh:/backup.sh:ro
+    networks:
+      - n8n-network
+    depends_on:
+      - postgres
+    entrypoint: ["/bin/sh", "-c"]
+    command:
+      - |
+        apk add --no-cache dcron
+        echo "$${BACKUP_SCHEDULE} /backup.sh >> /var/log/backup.log 2>&1" | crontab -
+        crond -f -l 2
+
+volumes:
+  backup_data:
+
+networks:
+  n8n-network:
+    external: true
+

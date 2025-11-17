@@ -1,0 +1,20 @@
+services:
+  squid:
+    image: ubuntu/squid:latest
+    container_name: n8n_squid
+    restart: unless-stopped
+    ports:
+      - "3128:3128"
+    volumes:
+      - ./squid.conf:/etc/squid/squid.conf:ro
+      - squid_cache:/var/spool/squid
+    networks:
+      - n8n-network
+
+volumes:
+  squid_cache:
+
+networks:
+  n8n-network:
+    external: true
+

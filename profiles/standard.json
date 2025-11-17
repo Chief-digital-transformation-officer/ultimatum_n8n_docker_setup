@@ -1,0 +1,17 @@
+{
+  "name": "Стандартная установка",
+  "description": "N8N с масштабированием, администрированием БД и базовым мониторингом",
+  "config": {
+    "n8n_version": "latest",
+    "workers_count": 2,
+    "multimain_enabled": false,
+    "main_count": 1,
+    "execution_mode": "queue",
+    "timezone": "Europe/Moscow"
+  },
+  "addons": [
+    "pgadmin",
+    "beszel"
+  ]
+}
+

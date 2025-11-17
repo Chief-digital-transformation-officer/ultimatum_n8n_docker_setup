@@ -1,0 +1,48 @@
+services:
+  n8n:
+    image: n8nio/n8n
+    container_name: n8n
+    restart: unless-stopped
+    env_file:
+      - .env
+    environment:
+    ports:
+      - "5678:5678"
+    volumes:
+      - n8n_data:/home/node/.n8n
+      - ./app_data:/data
+    depends_on:
+      - postgres
+    networks:
+      - n8n-network  # ← ДОБАВИТЬ СЕТЬ ДЛЯ n8n
+
+  python-microservice:
+    build: ./python_service
+    environment:
+      - HOST=0.0.0.0
+      - PORT=8000
+    ports:
+    - "8001:8000"
+    networks:
+      - n8n-network
+
+  postgres:
+    image: postgres:15
+    container_name: n8n_postgres
+    restart: unless-stopped
+    environment:
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+      - ./init_instagram.sql:/docker-entrypoint-initdb.d/init_instagram.sql
+    ports:
+      - "5432:5432"
+    networks:
+      - n8n-network  # ← ДОБАВИТЬ СЕТЬ ДЛЯ postgres
+
+volumes:
+  n8n_data:
+  postgres_data:
+
+networks:
+  n8n-network:
+    driver: bridge

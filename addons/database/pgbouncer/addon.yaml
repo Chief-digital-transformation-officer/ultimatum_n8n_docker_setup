@@ -1,0 +1,53 @@
+# Addon manifest for PgBouncer
+name: pgbouncer
+display_name: "PgBouncer"
+description: "Connection pooler для PostgreSQL, снижает нагрузку при большом количестве подключений"
+version: "1.0.0"
+author: "Yaroslav Dobrynin"
+category: "database"
+
+dependencies:
+  - postgres
+
+provides:
+  services:
+    - pgbouncer
+  ports:
+    - "6432:6432"
+
+integration:
+  mode: merge
+  
+  merge:
+    services:
+      - pgbouncer
+
+configuration:
+  env_vars:
+    - name: PGBOUNCER_PORT
+      description: "Порт PgBouncer"
+      default: "6432"
+      required: true
+    
+    - name: PGBOUNCER_POOL_MODE
+      description: "Режим пулинга (session, transaction, statement)"
+      default: "transaction"
+      required: true
+    
+    - name: PGBOUNCER_MAX_CLIENT_CONN
+      description: "Максимум клиентских подключений"
+      default: "100"
+      required: false
+
+traefik:
+  enabled: false
+
+hooks:
+  post_install:
+    - echo "PgBouncer установлен. Подключайтесь через порт 6432"
+    - echo "Измените DB_POSTGRESDB_PORT=6432 в .env для использования через N8N"
+
+compatibility:
+  n8n_version: ">=1.0.0"
+  docker_compose_version: ">=3.8"
+

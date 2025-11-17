@@ -1,0 +1,33 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Окржение
+venv/
+.venv/
+
+# PyCharm
+.idea/
+
+# Логи
+logs/
+*.log
+
+# Файлы
+*.xlsx
+*.csv
+*.json
+*.session
+
+# Картинки
+*.png
+*.jpg
+*.jpeg
+*.webp
+
+# macOS
+.DS_Store
+
+# секреты
+.env

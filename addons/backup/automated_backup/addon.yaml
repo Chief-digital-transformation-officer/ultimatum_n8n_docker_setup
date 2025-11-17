@@ -1,0 +1,60 @@
+# Addon manifest for Automated Backup
+name: automated_backup
+display_name: "Automated Backup"
+description: "Автоматическое резервное копирование PostgreSQL и N8N данных по расписанию"
+version: "1.0.0"
+author: "Yaroslav Dobrynin"
+category: "backup"
+
+dependencies:
+  - postgres
+
+provides:
+  services:
+    - backup
+  volumes:
+    - backup_data
+
+integration:
+  mode: merge
+  
+  merge:
+    services:
+      - backup
+    volumes:
+      - backup_data
+
+configuration:
+  env_vars:
+    - name: BACKUP_SCHEDULE
+      description: "Cron расписание для бекапа (например: 0 2 * * * для ежедневного в 02:00)"
+      default: "0 2 * * *"
+      required: true
+    
+    - name: BACKUP_RETENTION_DAYS
+      description: "Количество дней хранения бекапов"
+      default: "7"
+      required: false
+    
+    - name: BACKUP_S3_ENABLED
+      description: "Загрузка бекапов в S3"
+      default: "false"
+      required: false
+  
+  files:
+    - source: backup.sh
+      target: backup/backup.sh
+      description: "Скрипт резервного копирования"
+
+traefik:
+  enabled: false
+
+hooks:
+  post_install:
+    - echo "Автоматический бекап настроен по расписанию: ${BACKUP_SCHEDULE}"
+    - echo "Бекапы сохраняются в ./backups/"
+
+compatibility:
+  n8n_version: ">=1.0.0"
+  docker_compose_version: ">=3.8"
+

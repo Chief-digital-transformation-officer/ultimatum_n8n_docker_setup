@@ -1,0 +1,21 @@
+{
+  "name": "Ultimate установка",
+  "description": "Максимальная конфигурация со всеми возможностями: MultiMain, Python, Proxy, Backup, Monitoring",
+  "config": {
+    "n8n_version": "latest",
+    "workers_count": 4,
+    "multimain_enabled": true,
+    "main_count": 3,
+    "execution_mode": "queue",
+    "timezone": "Europe/Moscow"
+  },
+  "addons": [
+    "pgadmin",
+    "pgbouncer",
+    "automated_backup",
+    "beszel",
+    "strong_python",
+    "squid"
+  ]
+}
+

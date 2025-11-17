@@ -1,0 +1,53 @@
+# Addon manifest for Beszel
+name: beszel
+display_name: "Beszel Monitoring"
+description: "Легковесная система мониторинга Docker контейнеров и системных ресурсов"
+version: "1.0.0"
+author: "Yaroslav Dobrynin"
+category: "monitoring"
+
+dependencies: []
+
+provides:
+  services:
+    - beszel
+    - beszel-agent
+  ports:
+    - "8090:8090"
+  volumes:
+    - beszel_data
+
+integration:
+  mode: merge
+  
+  merge:
+    services:
+      - beszel
+      - beszel-agent
+    volumes:
+      - beszel_data
+
+configuration:
+  env_vars:
+    - name: BESZEL_PORT
+      description: "Порт веб-интерфейса Beszel"
+      default: "8090"
+      required: true
+
+traefik:
+  enabled: true
+  subdomain: monitoring
+  port: 8090
+
+hooks:
+  post_install:
+    - echo "Beszel установлен. Доступен по адресу http://localhost:8090"
+
+compatibility:
+  n8n_version: ">=1.0.0"
+  docker_compose_version: ">=3.8"
+
+documentation:
+  external_links:
+    - https://github.com/henrygd/beszel
+

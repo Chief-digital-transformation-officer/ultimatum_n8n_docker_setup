@@ -1,0 +1,24 @@
+services:
+  pgbouncer:
+    image: pgbouncer/pgbouncer:latest
+    container_name: n8n_pgbouncer
+    restart: unless-stopped
+    environment:
+      DATABASES_HOST: postgres
+      DATABASES_PORT: 5432
+      DATABASES_USER: ${POSTGRES_USER:-root}
+      DATABASES_PASSWORD: ${POSTGRES_PASSWORD}
+      DATABASES_DBNAME: ${POSTGRES_DB:-n8n}
+      PGBOUNCER_POOL_MODE: ${PGBOUNCER_POOL_MODE:-transaction}
+      PGBOUNCER_MAX_CLIENT_CONN: ${PGBOUNCER_MAX_CLIENT_CONN:-100}
+    ports:
+      - "6432:6432"
+    networks:
+      - n8n-network
+    depends_on:
+      - postgres
+
+networks:
+  n8n-network:
+    external: true
+

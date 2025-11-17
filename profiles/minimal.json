@@ -1,0 +1,14 @@
+{
+  "name": "Минимальная установка",
+  "description": "Базовая установка N8N с PostgreSQL и Redis для небольших проектов",
+  "config": {
+    "n8n_version": "latest",
+    "workers_count": 1,
+    "multimain_enabled": false,
+    "main_count": 1,
+    "execution_mode": "regular",
+    "timezone": "Europe/Moscow"
+  },
+  "addons": []
+}
+

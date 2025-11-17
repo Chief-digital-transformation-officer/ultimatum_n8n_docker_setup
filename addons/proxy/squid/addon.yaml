@@ -1,0 +1,64 @@
+# Addon manifest for Squid Proxy
+name: squid
+display_name: "Squid Proxy"
+description: "HTTP/HTTPS прокси сервер для проксирования определенных запросов (например, к Claude API)"
+version: "1.0.0"
+author: "Yaroslav Dobrynin"
+category: "proxy"
+
+dependencies: []
+
+provides:
+  services:
+    - squid
+  ports:
+    - "3128:3128"
+  volumes:
+    - squid_cache
+
+integration:
+  mode: merge
+  
+  merge:
+    services:
+      - squid
+    volumes:
+      - squid_cache
+
+configuration:
+  env_vars:
+    - name: SQUID_PORT
+      description: "Порт Squid прокси"
+      default: "3128"
+      required: true
+    
+    - name: HTTP_PROXY
+      description: "HTTP прокси для N8N (установится автоматически)"
+      default: "http://squid:3128"
+      required: false
+    
+    - name: HTTPS_PROXY
+      description: "HTTPS прокси для N8N (установится автоматически)"
+      default: "http://squid:3128"
+      required: false
+  
+  files:
+    - source: squid.conf
+      target: squid/squid.conf
+      description: "Конфигурация Squid"
+
+traefik:
+  enabled: false
+
+hooks:
+  post_install:
+    - echo "Squid Proxy установлен на порту 3128"
+    - echo "N8N будет использовать прокси для настроенных доменов"
+
+compatibility:
+  n8n_version: ">=1.0.0"
+  docker_compose_version: ">=3.8"
+
+documentation:
+  readme: README.md
+

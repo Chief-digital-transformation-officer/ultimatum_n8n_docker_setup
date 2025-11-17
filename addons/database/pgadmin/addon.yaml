@@ -1,0 +1,56 @@
+# Addon manifest for PgAdmin
+name: pgadmin
+display_name: "PgAdmin 4"
+description: "Веб-интерфейс для администрирования PostgreSQL базы данных"
+version: "1.0.0"
+author: "Yaroslav Dobrynin"
+category: "database"
+
+dependencies:
+  - postgres
+
+provides:
+  services:
+    - pgadmin
+  ports:
+    - "5050:80"
+  volumes:
+    - pgadmin_data
+
+integration:
+  mode: merge
+  
+  merge:
+    services:
+      - pgadmin
+    volumes:
+      - pgadmin_data
+
+configuration:
+  env_vars:
+    - name: PGADMIN_DEFAULT_EMAIL
+      description: "Email для входа в PgAdmin"
+      default: "admin@admin.com"
+      required: true
+    
+    - name: PGADMIN_DEFAULT_PASSWORD
+      description: "Пароль для входа в PgAdmin"
+      default: "admin"
+      required: true
+
+traefik:
+  enabled: true
+  subdomain: pgadmin
+  port: 80
+  middlewares:
+    - auth
+
+hooks:
+  post_install:
+    - echo "PgAdmin доступен по адресу http://localhost:5050"
+    - echo "Email: admin@admin.com, Password: admin"
+
+compatibility:
+  n8n_version: ">=1.0.0"
+  docker_compose_version: ">=3.8"
+
